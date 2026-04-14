@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quantum-app-deployment
+  namespace: quantum-app
+  labels:
+    app: quantum-app-label
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: quantum-app-label
+  template:
+    metadata:
+      labels:
+        app: quantum-app-label
+    spec:
+      containers:
+      - name: quantum-app
+        image: farman1/quantum-drug-app:latest
+        ports:
+        - containerPort: 8000
+

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: quantum-app-service
+  namespace: quantum-app
+
+spec:
+  selector:
+    app: quantum-app-label
+  ports:
+    - port: 8000
+      targetPort: 8000
+      protocol: TCP 
